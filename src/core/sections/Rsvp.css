@@ -1,0 +1,102 @@
+.rsvp__sub {
+  color: var(--color-muted);
+  margin-bottom: 0.4rem;
+}
+
+.rsvp__deadline {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  margin-bottom: 1.75rem;
+}
+
+.rsvp__form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.rsvp__label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--color-muted);
+}
+
+.rsvp__input {
+  padding: 0.7rem 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.rsvp__input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.rsvp__textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.rsvp__fieldset {
+  border: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rsvp__legend {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.rsvp__radio-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rsvp__radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.rsvp__radio-label {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.rsvp__radio-label--active {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.rsvp__feedback {
+  font-size: var(--step--1);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+}
+
+.rsvp__feedback--ok {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+}
+
+.rsvp__feedback--err {
+  background: color-mix(in srgb, #c62828 10%, transparent);
+  color: #c62828;
+}

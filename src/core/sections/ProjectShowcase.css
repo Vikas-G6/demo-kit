@@ -1,0 +1,215 @@
+.ps__grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(6, 1fr);
+  list-style: none;
+}
+
+/* asymmetric: 1→wide, 2→tall, 3→square, repeat */
+.ps__item--1 { grid-column: span 4; }
+.ps__item--2 { grid-column: span 2; grid-row: span 2; }
+.ps__item--3 { grid-column: span 4; }
+
+@media (max-width: 640px) {
+  .ps__item--1,
+  .ps__item--2,
+  .ps__item--3 {
+    grid-column: span 6;
+    grid-row: span 1;
+  }
+}
+
+.ps__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 14rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.ps__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.ps__btn:hover .ps__img,
+.ps__btn:focus-visible .ps__img {
+  transform: scale(1.05);
+}
+
+.ps__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ps__btn:hover .ps__overlay,
+.ps__btn:focus-visible .ps__overlay {
+  opacity: 1;
+}
+
+.ps__cat {
+  font-size: var(--step--1);
+  opacity: 0.8;
+  margin-bottom: 0.2rem;
+}
+
+.ps__title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+/* ── dialog ── */
+.ps__dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps__dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+.ps__dialog-content {
+  position: relative;
+  z-index: 1;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  width: min(94vw, 58rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.ps__dialog-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--color-surface);
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  font-size: var(--step-0);
+}
+
+.ps__dialog-gallery {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ps__thumb-btn {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  transition: border-color 0.15s;
+}
+
+.ps__thumb-btn--active {
+  border-color: var(--color-accent);
+}
+
+.ps__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ps__dialog-main {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .ps__dialog-main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ps__dialog-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.ps__dialog-cat {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.ps__dialog-title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  margin-bottom: 0.75rem;
+}
+
+.ps__dialog-desc {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.ps__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.ps__fact {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+}
+
+.ps__fact-label {
+  font-size: var(--step--1);
+  color: var(--color-muted);
+  margin-bottom: 0.15rem;
+}
+
+.ps__fact-value {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+}

@@ -1,0 +1,30 @@
+.stats__grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  list-style: none;
+  text-align: center;
+}
+
+.stats__item {
+  padding: 1.75rem 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stats__value {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.stats__label {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

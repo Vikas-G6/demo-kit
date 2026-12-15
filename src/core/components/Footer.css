@@ -1,0 +1,36 @@
+.footer {
+  border-top: 1px solid var(--color-line);
+  padding-block: 2.5rem;
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--color-ink);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.footer__tagline,
+.footer__city {
+  line-height: 1.5;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer__contact a:hover {
+  color: var(--color-ink);
+}

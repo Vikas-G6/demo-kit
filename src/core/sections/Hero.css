@@ -1,0 +1,118 @@
+.hero {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+/* ── split (default) ── */
+.hero--split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .hero--split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── full ── image fills viewport width behind text ── */
+.hero--full {
+  position: relative;
+  display: grid;
+  min-height: 80vh;
+  align-items: flex-end;
+  padding: 0;
+  width: 100%;
+}
+
+.hero--full .hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero--full .hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero--full .hero__body {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  color: #fff;
+  padding-inline: 1rem;
+}
+
+.hero--full .hero__sub {
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── centered ── */
+.hero--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.hero--centered .hero__media {
+  order: -1;
+  width: min(100%, 36rem);
+}
+
+/* centered without image — larger type, more vertical room */
+.hero--no-image.hero--centered {
+  padding-block: clamp(5rem, 14vw, 11rem);
+}
+
+.hero--no-image .hero__heading {
+  font-size: clamp(2.8rem, 6vw + 1rem, 6.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+
+.hero--no-image .hero__sub {
+  max-width: 44ch;
+  font-size: var(--step-1);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ── shared ── */
+.hero__heading {
+  font-size: var(--step-4);
+  margin-bottom: 1rem;
+}
+
+.hero__sub {
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+  max-width: 48ch;
+}
+
+.hero__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.hero--full .hero__img {
+  aspect-ratio: unset;
+  border-radius: 0;
+}
