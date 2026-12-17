@@ -6,8 +6,9 @@ import type { ContactSection, ContactField } from "../types";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function Contact({ heading, address, mapEmbedUrl, subject, extraFields, submitLabel }: ContactSection) {
+export default function Contact({ heading, address, mapEmbedUrl, subject, extraFields, submitLabel, metaName }: ContactSection) {
   const formspreeId = import.meta.env.VITE_FORMSPREE_ID;
+  const source = (import.meta.env.VITE_DEMO ?? "unknown").trim().toLowerCase() || "unknown";
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -50,6 +51,8 @@ export default function Contact({ heading, address, mapEmbedUrl, subject, extraF
             </p>
           ) : (
             <form className="contact__form" onSubmit={handleSubmit} noValidate>
+              <input type="hidden" name="source" value={source} />
+              <input type="hidden" name="_subject" value={`New inquiry from ${metaName ?? "unknown"} (${source})`} />
               {subject && <input type="hidden" name="subject" value={subject} />}
 
               <label className="contact__label">

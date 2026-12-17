@@ -36,7 +36,7 @@ export default function App() {
   return (
     <>
       <Navbar brand={meta.name} links={nav} />
-      <main>{sections.map((section, i) => renderSection(section, i))}</main>
+      <main>{sections.map((section, i) => renderSection(section, i, meta))}</main>
       <Footer meta={meta} />
       <FloatingWhatsApp number={meta.whatsapp} message={`Hello ${meta.name}! I'd like to know more.`} />
     </>

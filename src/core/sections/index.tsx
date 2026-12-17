@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Section } from "../types";
+import type { Section, Meta } from "../types";
 
 import Hero from "./Hero";
 import Features from "./Features";
@@ -25,14 +25,14 @@ export {
   Timeline, Team, Rsvp, Countdown, Donate,
 };
 
-export function renderSection(s: Section, key: number): ReactNode {
+export function renderSection(s: Section, key: number, meta?: Meta): ReactNode {
   switch (s.type) {
     case "hero":            return <Hero            key={key} {...s} />;
     case "features":        return <Features        key={key} {...s} />;
     case "gallery":         return <Gallery         key={key} {...s} />;
     case "testimonials":    return <Testimonials    key={key} {...s} />;
     case "faq":             return <FAQ             key={key} {...s} />;
-    case "contact":         return <Contact         key={key} {...s} />;
+    case "contact":         return <Contact         key={key} {...s} metaName={meta?.name} />;
     case "stats":           return <Stats           key={key} {...s} />;
     case "productGrid":     return <ProductGrid     key={key} {...s} />;
     case "menu":            return <Menu            key={key} {...s} />;

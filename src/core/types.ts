@@ -185,6 +185,7 @@ export interface ContactSection {
   subject?: string;
   extraFields?: ContactField[];
   submitLabel?: string;
+  metaName?: string;
 }
 
 export type Section =
